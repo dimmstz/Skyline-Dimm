@@ -168,8 +168,18 @@ jobs:
           TAG_NAME: m23-build-${{ github.run_number }}
         run: |
           set -euo pipefail
-          git tag -a "$TAG_NAME" "$GITHUB_SHA" -m "Skyline-Dimm M23 Build $GITHUB_RUN_NUMBER"
-          git push origin "refs/tags/$TAG_NAME"
+          if git ls-remote --exit-code --tags origin "refs/tags/$TAG_NAME" >/dev/null 2>&1; then
+            git fetch --no-tags origin "refs/tags/$TAG_NAME"
+            EXISTING_TAG_COMMIT="$(git rev-parse FETCH_HEAD^{commit})"
+            if [ "$EXISTING_TAG_COMMIT" != "$GITHUB_SHA" ]; then
+              echo "::error::Tag $TAG_NAME already exists but points to $EXISTING_TAG_COMMIT, expected $GITHUB_SHA."
+              exit 1
+            fi
+            echo "Tag $TAG_NAME already points to this build commit; reusing it."
+          else
+            git tag -a "$TAG_NAME" "$GITHUB_SHA" -m "Skyline-Dimm M23 Build $GITHUB_RUN_NUMBER"
+            git push origin "refs/tags/$TAG_NAME"
+          fi
 
       - name: Publish APK GitHub Release
         if: success() && github.ref == 'refs/heads/main'

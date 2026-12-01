@@ -2,7 +2,6 @@ name: Cleanup old GitHub Actions runs and artifacts
 
 on:
   push:
-  pull_request:
 
 permissions:
   actions: write
@@ -16,7 +15,6 @@ jobs:
   cleanup:
     name: Keep the 20 most recent runs per branch
     runs-on: ubuntu-latest
-    if: ${{ github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository }}
     steps:
       - name: Delete runs older than the 20 most recent for each branch
         uses: actions/github-script@v7

@@ -19,6 +19,13 @@ void GenerateSettings() {
         Settings::values.serial_unit.SetValue(distribution(gen));
     if (Settings::values.serial_battery.GetValue() == 0)
         Settings::values.serial_battery.SetValue(distribution(gen));
+
+    // Disable NCE if it's selected but not actually enabled
+#ifndef HAS_NCE
+    if (Settings::values.cpu_backend.GetValue() > Settings::CpuBackend::Dynarmic) {
+        Settings::values.cpu_backend.SetValue(Settings::CpuBackend::Dynarmic);
+    }
+#endif
 }
 
 }

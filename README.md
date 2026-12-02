@@ -1,89 +1,56 @@
-<!--
-# SPDX-FileCopyrightText: Copyright 2025 Eden Emulator Project
-# SPDX-License-Identifier: GPL-3.0-or-later
-
-# SPDX-FileCopyrightText: 2018 yuzu Emulator Project
-# SPDX-License-Identifier: GPL-2.0-or-later
--->
-<!-- lang: en-GB -->
-
-<h1 align="center">
-  <br>
-  <a href="https://git.eden-emu.dev/eden-emu/eden"><img src="./dist/qt_themes/default/icons/256x256/eden.png" alt="Eden" width="200"></a>
-  <br>
-  <b>Eden</b>
-  <br>
-</h1>
-
-<h4 align="center"><b>Eden</b> is a free and open-source (FOSS) Switch 1 emulator started by developer Camille LaVey.
-<br>
-Written in C++, with builds for Windows, Linux, macOS, Android, FreeBSD and more.
-</h4>
+# Skyline-Dimm
 
 <p align="center">
-    </a>
-    <a href="https://discord.gg/HstXbPch7X">
-        <img src="https://img.shields.io/discord/1367654015269339267?color=5865F2&label=Eden&logo=discord&logoColor=white"
-            alt="Discord">
-    </a>
-    <a href="https://stt.gg/qKgFEAbH">
-        <img src="https://img.shields.io/revolt/invite/qKgFEAbH?color=d61f3a&label=Stoat"
-            alt="Stoat">
-    </a>
+  <img src="https://raw.githubusercontent.com/dimmstz/Skyline-Dimm/main/dist/qt_themes/default/icons/256x256/eden.png" alt="Eden" width="160">
 </p>
 
 <p align="center">
-  <a href="#compatibility">Compatibility</a> |
-  <a href="#contribute">Contribute</a> |
-  <a href="#building">Building</a> |
-  <a href="#download">Download</a> |
-  <a href="#license">License</a>
+  <strong>Build Android ARM64 do Eden com integração e ajustes mantidos pelo projeto Skyline-Dimm.</strong>
 </p>
 
-## Compatibility
+<p align="center">
+  <a href="https://github.com/dimmstz/Skyline-Dimm/actions/workflows/android-m23-release.yml"><img src="https://github.com/dimmstz/Skyline-Dimm/actions/workflows/android-m23-release.yml/badge.svg?branch=main" alt="Android M23 Release"></a>
+  <a href="https://img.shields.io/github/v/release/dimmstz/Skyline-Dimm?include_prereleases"><img src="https://img.shields.io/github/v/release/dimmstz/Skyline-Dimm?include_prereleases" alt="Latest release"></a>
+</p>
 
-The emulator is capable of running most commercial games at full speed, provided you meet the necessary hardware requirements.
+Skyline-Dimm acompanha o código do [Eden Emulator](https://git.eden-emu.dev/eden-emu/eden) e mantém uma linha de compilação Android direcionada a dispositivos ARM64. O projeto não é uma distribuição oficial do Eden.
 
-A list of supported games will be available in future. Please be patient.
+## Plataforma de destino
 
-Check out our [website](https://eden-emu.dev) for the latest news on exciting features, monthly progress reports, and more!
+- Android ARM64 (arm64-v8a).
+- Variante Android Legacy, com minSdk 29 (Android 10).
+- Dispositivo de referência para testes: Samsung Galaxy M23 (SM-M236B, Snapdragon 750G / Adreno 619).
+- A compatibilidade e o desempenho variam conforme o jogo, driver gráfico, versão do Android e configuração do aparelho.
 
-[![Packaging status](https://repology.org/badge/vertical-allrepos/eden-emulator.svg)](https://repology.org/project/eden-emulator/versions)
+## Integrações mantidas pelo projeto
 
-## Contribute
+- Importação/substituição de prod.keys pela interface do aplicativo.
+- Workflow automatizado que clona o Eden com submódulos, aplica o patch Android do projeto e compila APK/AAB.
+- Validação do manifesto, pacote, ABI ARM64, alinhamento e assinatura do APK.
+- Registro do commit upstream utilizado em cada execução.
 
-To contribute to Eden; be it financially, code, bug reports, or otherwise, see our [Contributing guidelines](./CONTRIBUTING.md).
+## Downloads
 
-## Documentation
+- **APK:** instale diretamente em um dispositivo Android compatível.
+- **AAB:** pacote de distribuição Android; não é instalável diretamente como um APK comum.
+- [Releases](https://github.com/dimmstz/Skyline-Dimm/releases)
+- [Builds e artefatos do Actions](https://github.com/dimmstz/Skyline-Dimm/actions/workflows/android-m23-release.yml)
 
-We have a user manual! See our [User Handbook](./docs/user/README.md).
+Os builds de CI podem usar a chave de depuração do projeto quando não há uma chave de assinatura de distribuição configurada. Nesse caso, não são atualizações assinadas com a mesma chave de outras distribuições do Eden.
 
-## Building
+## Compilação
 
-See the [General Build Guide](docs/Build.md)
+O workflow Android M23 Release usa Java 17, Android SDK 36, NDK 30.0.16248370 e CMake 3.31.6. A saída Android é limitada a ARM64 e à variante Legacy.
 
-For information on provided development tooling, see the [Tools directory](./tools)
+Para cada build, o workflow registra o SHA do Eden usado e publica APK/AAB como artefatos. Releases são criadas somente a partir de builds bem-sucedidos na branch main.
 
-## Download
+## Perfil de hardware
 
-You can download the latest releases from [our release page](https://git.eden-emu.dev/eden-emu/eden/releases).
+Consulte [M23-PERFORMANCE-PROFILE.md](M23-PERFORMANCE-PROFILE.md) para o dispositivo de referência e os limites conhecidos. Não há promessa de 60 FPS: a taxa depende do jogo e da carga real no aparelho.
 
-Save us some bandwidth! We have [mirrors available](./docs/user/ThirdParty.md#mirrors) as well.
+## Código upstream e licença
 
-## License
+- [Eden Emulator](https://git.eden-emu.dev/eden-emu/eden)
+- [Licença e avisos do Eden](https://git.eden-emu.dev/eden-emu/eden/src/branch/master/LICENSE.txt)
 
-Eden is licensed under the GPLv3 (or any later version). Refer to the [LICENSE.txt](https://git.eden-emu.dev/eden-emu/eden/src/branch/master/LICENSE.txt) file.
-
-## Special thanks
-
-Super special thanks to Cloudflare for preventing the git server from blowing up.
-
-- Yuzu
-- Ryujinx
-- Sudachi
-- Citron
-- Torzu
-- Suyu
-- Ryubing
-
-And everyone who continues or had contributed to the project! <3
+Este projeto mantém alterações próprias sobre o upstream. Consulte os arquivos de licença e avisos incluídos no código-fonte antes de redistribuir builds.

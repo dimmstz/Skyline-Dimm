@@ -106,6 +106,21 @@ constexpr std::array B10G11R11_UFLOAT_PACK32{
     VK_FORMAT_UNDEFINED,
 };
 
+// Some Android Vulkan drivers expose RGBA8 but not BGRA8 for storage images.
+// RGBA alternatives preserve the 8-bit UNORM/sRGB range; the renderer handles
+// guest channel ordering when selecting the host image format.
+constexpr std::array B8G8R8A8_UNORM{
+    VK_FORMAT_R8G8B8A8_UNORM,
+    VK_FORMAT_A8B8G8R8_UNORM_PACK32,
+    VK_FORMAT_UNDEFINED,
+};
+
+constexpr std::array B8G8R8A8_SRGB{
+    VK_FORMAT_R8G8B8A8_SRGB,
+    VK_FORMAT_A8B8G8R8_SRGB_PACK32,
+    VK_FORMAT_UNDEFINED,
+};
+
 } // namespace Alternatives
 
 template <typename T>
@@ -140,6 +155,10 @@ constexpr const VkFormat* GetFormatAlternatives(VkFormat format) {
         return Alternatives::VK_FORMAT_A4B4G4R4_UNORM_PACK16.data();
     case VK_FORMAT_B10G11R11_UFLOAT_PACK32:
         return Alternatives::B10G11R11_UFLOAT_PACK32.data();
+    case VK_FORMAT_B8G8R8A8_UNORM:
+        return Alternatives::B8G8R8A8_UNORM.data();
+    case VK_FORMAT_B8G8R8A8_SRGB:
+        return Alternatives::B8G8R8A8_SRGB.data();
     default:
         return nullptr;
     }

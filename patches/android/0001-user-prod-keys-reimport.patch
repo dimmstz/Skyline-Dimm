@@ -64,3 +64,44 @@ diff --git a/src/android/app/src/main/res/values/strings.xml b/src/android/app/s
 +    <string name="replace_prod_keys">Import / replace prod.keys</string>
      <string name="error_keys_copy_failed">One or more keys failed to copy.</string>
      <string name="error_keys_invalid_filename">Verify your keys file has a .keys extension and try again.</string>
+diff --git a/src/common/fs/file.cpp b/src/common/fs/file.cpp
+--- a/src/common/fs/file.cpp
++++ b/src/common/fs/file.cpp
+@@ -238,7 +238,7 @@ static int PlatformMapReadOnly(IOFile& io, const char* path) {
+-    if (io.mmap_fd > 0) {
++    if (io.mmap_fd >= 0) {
+         struct stat st;
+         fstat(io.mmap_fd, &st);
+         io.mmap_size = st.st_size;
+@@ -386,13 +386,12 @@ void IOFile::Open(const fs::path& path, FileAccessMode mode, FileType type, FileShareFlag flag) {
+     if (Android::IsContentUri(path)) {
+         ASSERT_MSG(mode == FileAccessMode::Read, "Content URI file access is for read-only!");
+         if (PlatformMapReadOnly(*this, path.c_str()) == -1) {
+-            LOG_ERROR(Common_Filesystem, "Error mmap'ing file: {}", path.c_str());
+             int const fd = Android::OpenContentUri(path, Android::OpenMode::Read);
+             if (fd != -1) {
+-                file = fdopen(fd, "r");
+-                if (errno != 0 && file == nullptr)
+-                    LOG_ERROR(Common_Filesystem, "Error opening file: {}, error: {}", path.c_str(), strerror(errno));
+-            } else {
+-                LOG_ERROR(Common_Filesystem, "Error opening file: {}", path.c_str());
++                file = fdopen(fd, "rb");
++                if (file == nullptr) {
++                    close(fd);
++                }
+             }
+         }
+     } else {
+diff --git a/src/video_core/vulkan_common/vulkan_device.cpp b/src/video_core/vulkan_common/vulkan_device.cpp
+--- a/src/video_core/vulkan_common/vulkan_device.cpp
++++ b/src/video_core/vulkan_common/vulkan_device.cpp
+@@ -1240,7 +1240,8 @@ bool Device::GetSuitability(bool requires_swapchain) {
+     const VkPhysicalDeviceLimits& limits{properties.properties.limits};
+     const std::array limits_report{
+                                    Limit{65536, limits.maxUniformBufferRange, "maxUniformBufferRange"},
+-                                   Limit{16, limits.maxViewports, "maxViewports"},
++                                   // Vulkan guarantees at least one viewport; multiViewport is optional.
++                                   Limit{1, limits.maxViewports, "maxViewports"},
+                                    Limit{8, limits.maxColorAttachments, "maxColorAttachments"},
+                                    Limit{8, limits.maxClipDistances, "maxClipDistances"},
+                                    };

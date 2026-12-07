@@ -73,7 +73,7 @@ diff --git a/src/common/fs/file.cpp b/src/common/fs/file.cpp
          struct stat st;
          fstat(io.mmap_fd, &st);
          io.mmap_size = st.st_size;
-@@ -386,13 +386,12 @@ void IOFile::Open(const fs::path& path, FileAccessMode mode, FileType type, FileShareFlag flag) {
+@@ -386,13 +386,11 @@ void IOFile::Open(const fs::path& path, FileAccessMode mode, FileType type, FileShareFlag flag) {
      if (Android::IsContentUri(path)) {
          ASSERT_MSG(mode == FileAccessMode::Read, "Content URI file access is for read-only!");
          if (PlatformMapReadOnly(*this, path.c_str()) == -1) {

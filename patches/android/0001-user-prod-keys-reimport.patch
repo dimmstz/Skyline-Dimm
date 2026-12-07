@@ -67,7 +67,7 @@ diff --git a/src/android/app/src/main/res/values/strings.xml b/src/android/app/s
 diff --git a/src/common/fs/file.cpp b/src/common/fs/file.cpp
 --- a/src/common/fs/file.cpp
 +++ b/src/common/fs/file.cpp
-@@ -238,7 +238,7 @@ static int PlatformMapReadOnly(IOFile& io, const char* path) {
+@@ -238,4 +238,4 @@ static int PlatformMapReadOnly(IOFile& io, const char* path) {
 -    if (io.mmap_fd > 0) {
 +    if (io.mmap_fd >= 0) {
          struct stat st;

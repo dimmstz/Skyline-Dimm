@@ -102,6 +102,7 @@ diff --git a/src/video_core/vulkan_common/vulkan_device.cpp b/src/video_core/vul
 -                                   Limit{16, limits.maxViewports, "maxViewports"},
 +                                   // Vulkan guarantees at least one viewport; multiViewport is optional.
 +                                   Limit{1, limits.maxViewports, "maxViewports"},
-                                    Limit{8, limits.maxColorAttachments, "maxColorAttachments"},
+-                                   Limit{8, limits.maxColorAttachments, "maxColorAttachments"},
++                                   Limit{4, limits.maxColorAttachments, "maxColorAttachments"},
                                     Limit{8, limits.maxClipDistances, "maxClipDistances"},
                                     };
